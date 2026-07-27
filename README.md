@@ -8,7 +8,8 @@ the parts.
 
 ```
 zak-design-kit/
-├── SKILL.md                 → installed to ~/.claude/skills/design-kit/
+├── .claude-plugin/          plugin + marketplace manifests
+├── skills/design-kit/       SKILL.md — the agent harness
 ├── docs/
 │   ├── DESIGN.md            brand-neutral: scales, components, layout, a11y
 │   ├── BRAND.template.md    the identity slot — fill per project
@@ -25,28 +26,46 @@ zak-design-kit/
 └── r/                       built output, consumed by shadcn
 ```
 
-## Use it
+## Install (any machine)
+
+As a Claude Code plugin — this repo is its own marketplace:
+
+```
+/plugin marketplace add zakariamourid/zak-design-kit
+/plugin install design-kit@zak-design-kit
+```
+
+Then in any project, just say **"install the design kit"**.
+
+## Use the registry directly
+
+In a project's `components.json`:
+
+```json
+"registries": {
+  "@kit": "https://raw.githubusercontent.com/zakariamourid/zak-design-kit/main/r/{name}.json"
+}
+```
 
 ```bash
-KIT=/Users/zakaria/code/zak-design-kit/r
-npx shadcn@latest add $KIT/tokens.json $KIT/button.json $KIT/ConfirmDialog.json --yes
+npx shadcn@latest add @kit/tokens @kit/button @kit/ConfirmDialog --yes
 ```
 
 Transitive deps resolve on their own — `ConfirmDialog` pulls `button`, `dialog`,
 and `utils`.
 
-> shadcn's `registries` alias field accepts **http(s) URLs only**; a local path
-> there resolves against `ui.shadcn.com` and 404s. Pass local paths directly as
-> shown. Hosting the `r/` directory later enables `@kit/{name}` aliases with no
-> other change.
-
-Or just tell the agent: **"install the design kit"**.
+> That field accepts **http(s) URLs only**; a filesystem path resolves against
+> `ui.shadcn.com` and 404s. Hence hosting rather than local paths.
 
 ## Change it
 
 ```bash
 npm run build   # regenerates registry.json from imports, rebuilds r/
+git push        # consumers read r/ from main over raw GitHub
 ```
+
+`KIT_BASE=` overrides the URL that `registryDependencies` resolve against, if
+hosting ever moves off raw GitHub.
 
 Components are **copied** into consuming projects, not linked. Projects diverge
 freely; pulling an update is a deliberate re-add plus manual reconciliation.

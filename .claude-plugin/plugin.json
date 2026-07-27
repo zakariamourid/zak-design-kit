@@ -1,0 +1,7 @@
+{
+  "name": "design-kit",
+  "description": "Transversal design system and agent harness: brand-neutral structure plus a per-project identity slot, with a shadcn registry of curated primitives.",
+  "version": "0.2.0",
+  "author": { "name": "Zakaria Mourid" },
+  "homepage": "https://github.com/zakariamourid/zak-design-kit"
+}

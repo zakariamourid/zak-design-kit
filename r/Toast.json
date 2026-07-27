@@ -7,7 +7,7 @@
     "sonner"
   ],
   "registryDependencies": [
-    "/Users/zakaria/code/zak-design-kit/r/sonner.json"
+    "https://raw.githubusercontent.com/zakariamourid/zak-design-kit/main/r/sonner.json"
   ],
   "files": [
     {

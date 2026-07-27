@@ -32,7 +32,12 @@ const DESC = {
   FilterGroup: "Collapsible filter section with summary line.",
 };
 
-const KIT = "/Users/zakaria/code/zak-design-kit/r/";
+// Base URL every registryDependency is resolved against. Must be absolute and
+// fetchable from any machine — filesystem paths break portability and also
+// disable the `registries` alias in consuming projects.
+const KIT =
+  process.env.KIT_BASE ??
+  "https://raw.githubusercontent.com/zakariamourid/zak-design-kit/main/r/";
 
 const files = readdirSync("registry/ui").filter((f) => f.endsWith(".tsx"));
 
@@ -82,7 +87,7 @@ for (const file of files.sort()) {
 
 writeFileSync(
   "registry.json",
-  JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "zak-design-kit", homepage: "https://github.com/zakaria/zak-design-kit", items }, null, 2) + "\n"
+  JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "zak-design-kit", homepage: "https://github.com/zakariamourid/zak-design-kit", items }, null, 2) + "\n"
 );
 console.log(`${items.length} items`);
 for (const i of items) console.log(` ${i.name.padEnd(16)} deps:[${(i.dependencies ?? []).join(" ")}] reg:[${(i.registryDependencies ?? []).join(" ")}]`);

@@ -4,7 +4,7 @@
   "title": "textarea",
   "description": "Multi-line text input.",
   "registryDependencies": [
-    "/Users/zakaria/code/zak-design-kit/r/utils.json"
+    "https://raw.githubusercontent.com/zakariamourid/zak-design-kit/main/r/utils.json"
   ],
   "files": [
     {

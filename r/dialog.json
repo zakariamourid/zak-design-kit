@@ -8,8 +8,8 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "/Users/zakaria/code/zak-design-kit/r/button.json",
-    "/Users/zakaria/code/zak-design-kit/r/utils.json"
+    "https://raw.githubusercontent.com/zakariamourid/zak-design-kit/main/r/button.json",
+    "https://raw.githubusercontent.com/zakariamourid/zak-design-kit/main/r/utils.json"
   ],
   "files": [
     {

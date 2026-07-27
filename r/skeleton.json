@@ -4,7 +4,7 @@
   "title": "skeleton",
   "description": "Loading placeholder.",
   "registryDependencies": [
-    "/Users/zakaria/code/zak-design-kit/r/utils.json"
+    "https://raw.githubusercontent.com/zakariamourid/zak-design-kit/main/r/utils.json"
   ],
   "files": [
     {

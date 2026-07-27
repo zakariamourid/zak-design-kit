@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "zak-design-kit",
+  "description": "Zakaria's design system and agent harness.",
+  "owner": { "name": "Zakaria Mourid" },
+  "plugins": [
+    {
+      "name": "design-kit",
+      "description": "Transversal design system and agent harness: brand-neutral structure plus a per-project identity slot, with a shadcn registry of curated primitives.",
+      "author": { "name": "Zakaria Mourid" },
+      "category": "design",
+      "source": "./"
+    }
+  ]
+}

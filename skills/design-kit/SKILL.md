@@ -9,7 +9,10 @@ A transversal design system: brand-neutral structure plus a per-project identity
 slot. Components are **copied into** the target project, so every project owns
 and can diverge from its copy.
 
-**Kit root:** `~/code/zak-design-kit`
+**Kit files:** `${CLAUDE_PLUGIN_ROOT}` when installed as a plugin;
+`~/code/zak-design-kit` when working from the source checkout.
+
+**Registry:** `https://raw.githubusercontent.com/zakariamourid/zak-design-kit/main/r/{name}.json`
 
 ## Architecture
 
@@ -45,8 +48,8 @@ one at a time** — do not guess, and do not invent brand colors:
 3. Typeface — specific one, or should I recommend?
 4. Logo asset — path, or none yet?
 
-Then copy `~/code/zak-design-kit/docs/BRAND.template.md` → `BRAND.md` in the
-target repo and fill it in. `~/code/zak-design-kit/presets/abs.md` is a worked
+Then copy `${CLAUDE_PLUGIN_ROOT}/docs/BRAND.template.md` → `BRAND.md` in the
+target repo and fill it in. `${CLAUDE_PLUGIN_ROOT}/presets/abs.md` is a worked
 example of the expected depth.
 
 Derive the surface ramp (`--surface-1/2/3`, `--line`, `--ink-soft`) by tinting
@@ -57,24 +60,33 @@ neutrals toward `--brand-tint`. Pure greys next to a warm palette look broken.
 The target needs a `components.json`, a `@/*` tsconfig path alias, and Tailwind.
 If there's no `components.json`, run `npx shadcn@latest init` first.
 
-### 3. Install tokens and components
+### 3. Register the kit
 
-Items are installed **by absolute local path**. Verified working:
+Add to the target project's `components.json`:
 
-```bash
-KIT=/Users/zakaria/code/zak-design-kit/r
-npx shadcn@latest add $KIT/tokens.json $KIT/button.json $KIT/card.json --yes
+```json
+"registries": {
+  "@kit": "https://raw.githubusercontent.com/zakariamourid/zak-design-kit/main/r/{name}.json"
+}
 ```
 
-> The `registries` alias field in `components.json` accepts **http(s) URLs
-> only** — a local filesystem path there gets prefixed with `ui.shadcn.com` and
-> 404s. Do not try to register `@kit` locally; pass paths directly. If the kit
-> is ever hosted, the `@kit/{name}` alias becomes available and nothing else
-> changes.
+> This field accepts **http(s) URLs only**. A filesystem path here gets resolved
+> against `ui.shadcn.com` and 404s — that's why the kit is hosted rather than
+> consumed from disk.
 
-Transitive dependencies resolve automatically — `ConfirmDialog.json` pulls
+### 4. Install tokens and components
+
+```bash
+npx shadcn@latest add @kit/tokens @kit/utils --yes
+npx shadcn@latest add @kit/button @kit/card @kit/badge --yes
+```
+
+Transitive dependencies resolve automatically — `@kit/ConfirmDialog` pulls
 `button`, `dialog`, and `utils` on its own. Install components on demand; don't
 add all 19 speculatively.
+
+`raw.githubusercontent.com` caches for a few minutes. After pushing a kit
+change, expect a short delay before consumers see it.
 
 `tokens.json` lands at `<src>/styles/tokens.css`. Import it from the app's
 global stylesheet, after `@import "tailwindcss"`.
@@ -86,21 +98,21 @@ Available: `button` `card` `badge` `input` `textarea` `select` `dialog`
 Note the casing — multi-word components are PascalCase (`ConfirmDialog.json`),
 shadcn-derived primitives are lowercase (`button.json`).
 
-### 4. Apply the brand
+### 5. Apply the brand
 
 Edit **only** the `LAYER 1 — BRAND SLOT` block in `styles/tokens.css`, filling
 values from `BRAND.md`. Layers 2–4 are derived; leave them alone.
 
-### 5. Install the doc layer
+### 6. Install the doc layer
 
-Copy from `~/code/zak-design-kit/docs/`: `DESIGN.md`, `UX_PLAYBOOK.md`, and —
+Copy from `${CLAUDE_PLUGIN_ROOT}/docs/`: `DESIGN.md`, `UX_PLAYBOOK.md`, and —
 if the project doesn't already have them — `AGENTS.md` and `CONTEXT_INDEX.md`.
 
 `AGENTS.md` and `CONTEXT_INDEX.md` are templates with bracketed placeholders.
 **Fill them in or delete the rows that don't apply.** An index listing files
 that don't exist is worse than no index.
 
-### 6. Verify
+### 7. Verify
 
 Render one screen using a primary button, a card, and a badge. Confirm the brand
 color actually appears and contrast holds. Typecheck passes.
@@ -130,10 +142,13 @@ If a needed rule isn't in `DESIGN.md`, add it there first, then use it.
 
 Improvements discovered while working in a project should flow back.
 
-1. Edit `~/code/zak-design-kit/registry/ui/*.tsx` or `registry/lib/tokens.css`.
-2. Run `npm run build` in the kit root — this regenerates `registry.json` from
-   actual imports, then rebuilds `r/`.
-3. Commit in the kit repo.
+1. Clone/open the source checkout (`~/code/zak-design-kit`) — the installed
+   plugin is a read-only cache. Edit `registry/ui/*.tsx` or `registry/lib/tokens.css`.
+2. Run `npm run build` — regenerates `registry.json` from actual imports, then
+   rebuilds `r/`. Override the dependency base URL with `KIT_BASE=` if hosting
+   moves.
+3. Commit **and push**. Consumers read `r/` from the `main` branch over raw
+   GitHub, so an unpushed build changes nothing for them.
 
 Existing projects don't auto-update — components were copied. That's the
 intended trade: re-run `npx shadcn@latest add @kit/<name>` to pull a newer copy,
