@@ -4,7 +4,7 @@
   "title": "FilterGroup",
   "description": "Collapsible filter section with summary line.",
   "registryDependencies": [
-    "@kit/Icon"
+    "/Users/zakaria/code/zak-design-kit/r/Icon.json"
   ],
   "files": [
     {

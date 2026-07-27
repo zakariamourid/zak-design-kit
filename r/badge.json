@@ -8,7 +8,7 @@
     "radix-ui"
   ],
   "registryDependencies": [
-    "@kit/utils"
+    "/Users/zakaria/code/zak-design-kit/r/utils.json"
   ],
   "files": [
     {

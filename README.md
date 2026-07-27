@@ -27,15 +27,18 @@ zak-design-kit/
 
 ## Use it
 
-In a target project's `components.json`:
-
-```json
-"registries": { "@kit": "/Users/zakaria/code/zak-design-kit/r/{name}.json" }
-```
-
 ```bash
-npx shadcn@latest add @kit/tokens @kit/utils @kit/button
+KIT=/Users/zakaria/code/zak-design-kit/r
+npx shadcn@latest add $KIT/tokens.json $KIT/button.json $KIT/ConfirmDialog.json --yes
 ```
+
+Transitive deps resolve on their own — `ConfirmDialog` pulls `button`, `dialog`,
+and `utils`.
+
+> shadcn's `registries` alias field accepts **http(s) URLs only**; a local path
+> there resolves against `ui.shadcn.com` and 404s. Pass local paths directly as
+> shown. Hosting the `r/` directory later enables `@kit/{name}` aliases with no
+> other change.
 
 Or just tell the agent: **"install the design kit"**.
 

@@ -52,35 +52,39 @@ example of the expected depth.
 Derive the surface ramp (`--surface-1/2/3`, `--line`, `--ink-soft`) by tinting
 neutrals toward `--brand-tint`. Pure greys next to a warm palette look broken.
 
-### 2. Register the kit
+### 2. Confirm the project is shadcn-ready
 
-In the target project's `components.json`:
-
-```json
-"registries": {
-  "@kit": "/Users/zakaria/code/zak-design-kit/r/{name}.json"
-}
-```
-
-If the project has no `components.json`, run `npx shadcn@latest init` first.
+The target needs a `components.json`, a `@/*` tsconfig path alias, and Tailwind.
+If there's no `components.json`, run `npx shadcn@latest init` first.
 
 ### 3. Install tokens and components
 
+Items are installed **by absolute local path**. Verified working:
+
 ```bash
-npx shadcn@latest add @kit/tokens @kit/utils
-npx shadcn@latest add @kit/button @kit/card @kit/badge @kit/input
+KIT=/Users/zakaria/code/zak-design-kit/r
+npx shadcn@latest add $KIT/tokens.json $KIT/button.json $KIT/card.json --yes
 ```
 
-`@kit/tokens` lands at `styles/tokens.css` — import it from the app's global
-stylesheet, after `@import "tailwindcss"`.
+> The `registries` alias field in `components.json` accepts **http(s) URLs
+> only** — a local filesystem path there gets prefixed with `ui.shadcn.com` and
+> 404s. Do not try to register `@kit` locally; pass paths directly. If the kit
+> is ever hosted, the `@kit/{name}` alias becomes available and nothing else
+> changes.
 
-Registry dependencies resolve automatically (adding `@kit/dialog` pulls
-`@kit/button` and `@kit/utils`). Add components on demand; don't install all 19
-speculatively.
+Transitive dependencies resolve automatically — `ConfirmDialog.json` pulls
+`button`, `dialog`, and `utils` on its own. Install components on demand; don't
+add all 19 speculatively.
+
+`tokens.json` lands at `<src>/styles/tokens.css`. Import it from the app's
+global stylesheet, after `@import "tailwindcss"`.
 
 Available: `button` `card` `badge` `input` `textarea` `select` `dialog`
 `popover` `separator` `skeleton` `sonner` `Switch` `Toast` `ConfirmDialog`
 `ActionMenu` `Icon` `Pill` `Check` `FilterGroup`
+
+Note the casing — multi-word components are PascalCase (`ConfirmDialog.json`),
+shadcn-derived primitives are lowercase (`button.json`).
 
 ### 4. Apply the brand
 

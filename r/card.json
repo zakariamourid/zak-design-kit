@@ -4,7 +4,7 @@
   "title": "card",
   "description": "Card container. Border or shadow, never both.",
   "registryDependencies": [
-    "@kit/utils"
+    "/Users/zakaria/code/zak-design-kit/r/utils.json"
   ],
   "files": [
     {

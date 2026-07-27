@@ -4,8 +4,8 @@
   "title": "ConfirmDialog",
   "description": "Confirmation dialog for destructive actions.",
   "registryDependencies": [
-    "@kit/button",
-    "@kit/dialog"
+    "/Users/zakaria/code/zak-design-kit/r/button.json",
+    "/Users/zakaria/code/zak-design-kit/r/dialog.json"
   ],
   "files": [
     {

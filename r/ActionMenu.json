@@ -4,8 +4,8 @@
   "title": "ActionMenu",
   "description": "Primary action visible, secondary actions in a shared menu (also opens on right-click).",
   "registryDependencies": [
-    "@kit/Icon",
-    "@kit/utils"
+    "/Users/zakaria/code/zak-design-kit/r/Icon.json",
+    "/Users/zakaria/code/zak-design-kit/r/utils.json"
   ],
   "files": [
     {

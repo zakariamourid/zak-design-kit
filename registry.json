@@ -43,8 +43,8 @@
       "title": "ActionMenu",
       "description": "Primary action visible, secondary actions in a shared menu (also opens on right-click).",
       "registryDependencies": [
-        "@kit/Icon",
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/Icon.json",
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {
@@ -73,8 +73,8 @@
       "title": "ConfirmDialog",
       "description": "Confirmation dialog for destructive actions.",
       "registryDependencies": [
-        "@kit/button",
-        "@kit/dialog"
+        "/Users/zakaria/code/zak-design-kit/r/button.json",
+        "/Users/zakaria/code/zak-design-kit/r/dialog.json"
       ],
       "files": [
         {
@@ -90,7 +90,7 @@
       "title": "FilterGroup",
       "description": "Collapsible filter section with summary line.",
       "registryDependencies": [
-        "@kit/Icon"
+        "/Users/zakaria/code/zak-design-kit/r/Icon.json"
       ],
       "files": [
         {
@@ -148,7 +148,7 @@
         "sonner"
       ],
       "registryDependencies": [
-        "@kit/sonner"
+        "/Users/zakaria/code/zak-design-kit/r/sonner.json"
       ],
       "files": [
         {
@@ -168,7 +168,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {
@@ -188,7 +188,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {
@@ -204,7 +204,7 @@
       "title": "card",
       "description": "Card container. Border or shadow, never both.",
       "registryDependencies": [
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {
@@ -224,8 +224,8 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@kit/button",
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/button.json",
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {
@@ -241,7 +241,7 @@
       "title": "input",
       "description": "Text input with focus ring and error linkage.",
       "registryDependencies": [
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {
@@ -260,7 +260,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {
@@ -280,7 +280,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {
@@ -299,7 +299,7 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {
@@ -315,7 +315,7 @@
       "title": "skeleton",
       "description": "Loading placeholder.",
       "registryDependencies": [
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {
@@ -349,7 +349,7 @@
       "title": "textarea",
       "description": "Multi-line text input.",
       "registryDependencies": [
-        "@kit/utils"
+        "/Users/zakaria/code/zak-design-kit/r/utils.json"
       ],
       "files": [
         {

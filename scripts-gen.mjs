@@ -32,6 +32,8 @@ const DESC = {
   FilterGroup: "Collapsible filter section with summary line.",
 };
 
+const KIT = "/Users/zakaria/code/zak-design-kit/r/";
+
 const files = readdirSync("registry/ui").filter((f) => f.endsWith(".tsx"));
 
 const items = [
@@ -62,9 +64,9 @@ for (const file of files.sort()) {
   for (const m of src.matchAll(/from\s+"([^"]+)"/g)) {
     const spec = m[1];
     if (NPM[spec]) deps.add(NPM[spec]);
-    else if (spec.startsWith("@/components/ui/")) regDeps.add("@kit/" + spec.split("/").pop());
-    else if (spec.startsWith("./")) regDeps.add("@kit/" + spec.slice(2));
-    else if (spec === "@/lib/utils") regDeps.add("@kit/utils");
+    else if (spec.startsWith("@/components/ui/")) regDeps.add(KIT + spec.split("/").pop() + ".json");
+    else if (spec.startsWith("./")) regDeps.add(KIT + spec.slice(2) + ".json");
+    else if (spec === "@/lib/utils") regDeps.add(KIT + "utils.json");
   }
 
   items.push({

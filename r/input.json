@@ -4,7 +4,7 @@
   "title": "input",
   "description": "Text input with focus ring and error linkage.",
   "registryDependencies": [
-    "@kit/utils"
+    "/Users/zakaria/code/zak-design-kit/r/utils.json"
   ],
   "files": [
     {
