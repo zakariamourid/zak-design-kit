@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Toast",
+  "title": "Toast",
+  "description": "Toast provider and useToast hook over sonner.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "@kit/sonner"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/Toast.tsx",
+      "content": "\"use client\";\n\nimport React, { createContext, useContext, useCallback } from \"react\";\nimport { toast as sonnerToast } from \"sonner\";\nimport { Toaster } from \"@/components/ui/sonner\";\n\n// ---------------------------------------------------------------------------\n// Types (Preserved for backwards compatibility)\n// ---------------------------------------------------------------------------\n\ntype ToastVariant = \"ok\" | \"warn\" | \"error\";\n\ninterface ToastOptions {\n  message: string;\n  variant?: ToastVariant;\n  duration?: number;\n}\n\ninterface ToastContextValue {\n  toast: (opts: ToastOptions) => void;\n}\n\n// ---------------------------------------------------------------------------\n// Context\n// ---------------------------------------------------------------------------\n\nconst ToastContext = createContext<ToastContextValue | null>(null);\n\n// ---------------------------------------------------------------------------\n// Hook\n// ---------------------------------------------------------------------------\n\nexport function useToast(): ToastContextValue {\n  const ctx = useContext(ToastContext);\n  if (!ctx) {\n    throw new Error(\"useToast must be used inside <ToastProvider>\");\n  }\n  return ctx;\n}\n\n// ---------------------------------------------------------------------------\n// Provider\n// ---------------------------------------------------------------------------\n\nexport function ToastProvider({ children }: { children?: React.ReactNode }) {\n  const toast = useCallback(({ message, variant = \"ok\", duration }: ToastOptions) => {\n    const opts = duration ? { duration } : undefined;\n    if (variant === \"error\") {\n      sonnerToast.error(message, opts);\n    } else if (variant === \"warn\") {\n      sonnerToast.warning(message, opts);\n    } else {\n      sonnerToast.success(message, opts);\n    }\n  }, []);\n\n  return (\n    <ToastContext.Provider value={{ toast }}>\n      {children}\n      {/* \n        Inject the Sonner Toaster here so we don't have to modify layout.tsx \n        more than necessary. Position top-right to match old layout.\n      */}\n      <Toaster position=\"top-right\" richColors closeButton />\n    </ToastContext.Provider>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/Toast.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

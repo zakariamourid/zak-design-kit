@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Pill",
+  "title": "Pill",
+  "description": "Small tonal pill for inline status.",
+  "files": [
+    {
+      "path": "registry/ui/Pill.tsx",
+      "content": "type PillTone = \"neutral\" | \"primary\" | \"soft\";\n\nconst tones: Record<PillTone, { bg: string; color: string }> = {\n  neutral: { bg: \"var(--surface-container-high)\", color: \"var(--on-surface)\" },\n  primary: { bg: \"var(--primary-container)\", color: \"white\" },\n  soft: { bg: \"var(--orange-chip)\", color: \"var(--on-surface)\" },\n};\n\ntype PillProps = {\n  children: React.ReactNode;\n  tone?: PillTone;\n};\n\nexport function Pill({ children, tone = \"neutral\" }: PillProps) {\n  const t = tones[tone];\n  return (\n    <span\n      style={{\n        background: t.bg,\n        color: t.color,\n        padding: \"2px 8px\",\n        borderRadius: \"999px\",\n        fontSize: 11,\n        fontWeight: 700,\n        letterSpacing: \"0.04em\",\n      }}\n    >\n      {children}\n    </span>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/Pill.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

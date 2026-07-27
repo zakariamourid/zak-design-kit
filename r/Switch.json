@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Switch",
+  "title": "Switch",
+  "description": "Binary toggle control.",
+  "files": [
+    {
+      "path": "registry/ui/Switch.tsx",
+      "content": "type SwitchProps = {\n  checked: boolean;\n  onChange: (value: boolean) => void;\n  label: string;\n};\n\nexport function Switch({ checked, onChange, label }: SwitchProps) {\n  return (\n    <label\n      style={{\n        display: \"flex\",\n        alignItems: \"center\",\n        gap: 12,\n        padding: \"7px 0\",\n        cursor: \"pointer\",\n        fontSize: 13,\n      }}\n    >\n      <span className=\"switch\">\n        <input\n          type=\"checkbox\"\n          checked={checked}\n          onChange={(e) => onChange(e.target.checked)}\n        />\n        <span className=\"slider\" />\n      </span>\n      <span style={{ color: \"var(--on-surface)\" }}>{label}</span>\n    </label>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/Switch.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

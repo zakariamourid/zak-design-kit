@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "Check",
+  "title": "Check",
+  "description": "Labelled checkbox with optional count, for filter groups.",
+  "files": [
+    {
+      "path": "registry/ui/Check.tsx",
+      "content": "type CheckProps = {\n  checked: boolean;\n  onChange: (value: boolean) => void;\n  label: string;\n  count?: number;\n};\n\nexport function Check({ checked, onChange, label, count }: CheckProps) {\n  return (\n    <label className=\"checkbox\">\n      <input\n        type=\"checkbox\"\n        checked={checked}\n        onChange={(e) => onChange(e.target.checked)}\n      />\n      <span className=\"box\" />\n      <span>{label}</span>\n      {count != null && <span className=\"count tnum\">{count}</span>}\n    </label>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/Check.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

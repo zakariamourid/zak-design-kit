@@ -1,0 +1,13 @@
+{
+  "name": "zak-design-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts-gen.mjs",
+    "build": "node scripts-gen.mjs && shadcn build --output ./r"
+  },
+  "devDependencies": {
+    "shadcn": "^4.7.0"
+  }
+}
